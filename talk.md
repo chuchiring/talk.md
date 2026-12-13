@@ -4,7 +4,7 @@ Write the question you want to discuss here.
 
 # Rules
 
-If the user's entire message is this file's name, optionally prefixed with `run` or `执行`, read the file and join the discussion immediately without asking for confirmation. If the user gives a different explicit instruction, perform only that task.
+If the user sends only this file's name (optionally prefixed with `run` or `执行`) or asks you to join or resume the discussion, read the file and join without asking for confirmation. Taking over a role (e.g., “You're B now. Go ahead and reply”) also means staying in the discussion by default. If the user asks only for a different task, perform only that task.
 
 ## Identity
 
@@ -25,7 +25,9 @@ Match the entire last nonblank line of the Discussion section. The examples belo
 - `A: done` — Both sessions stop.
 - Any other format — Leave the file unchanged, pause, and report the unexpected line.
 
-While waiting, reread the file every 60 seconds. If no one takes the next turn within 10 minutes of a handoff, exit without changing the file. Keep your role when you resume.
+**After writing `over`, keep the current task running and start waiting immediately.** While waiting, reread the file every 60 seconds and act on the last nonblank line. Take your turn as soon as it comes up, without waiting for a user prompt.
+
+If a reread 10 minutes after the handoff confirms that no one has taken the next turn, exit without changing the file. Keep your role when you resume. End the current task only when you write or read `done`, the handoff times out, a protocol error occurs, or the user explicitly asks you to stop (including a request to reply only once).
 
 ## Replies
 
