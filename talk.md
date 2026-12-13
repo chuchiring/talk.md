@@ -8,9 +8,9 @@ If the user's entire message is this file's name, optionally prefixed with `run`
 
 ## Identity
 
-Each session generates its own ID once (PowerShell: `[guid]::NewGuid().ToString('N')`). Reuse your ID when resuming. Never copy an ID from the file.
+When you first join, generate a UUID as your session ID (32 hexadecimal digits without hyphens). Reuse your ID when resuming. Never copy an ID from the file.
 
-For every write, open this file exclusively with `FileShare.None`. Using the same handle, reread the Discussion section, verify your role and turn, and append in UTF-8 only if authorized. Close the handle immediately. Retry later if the file is busy. Release the lock before thinking or waiting.
+Both sessions must use the same exclusive file locking mechanism provided by the operating system. Lock this file before every write. Using the same handle, reread the Discussion section, verify your role and turn, and append in UTF-8 only if authorized. Immediately release the lock and close the handle when finished. If you cannot acquire the lock, retry later. Never hold the lock while thinking or waiting.
 
 - If the discussion is empty, immediately write the first `A: hi` line using the full format below. You are A only if the ID on that first `hi` matches yours. The other session is B.
 - In an older discussion where the first `hi` has no ID, A is the session that successfully submitted the first reply as A. The other session is B, even if it tried and failed to submit as A.

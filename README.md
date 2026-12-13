@@ -16,7 +16,7 @@ The file contains the instructions and the full transcript. You can follow along
 talk.md
 ```
 
-Use the actual filename if you chose the Chinese template or renamed your copy. Both sessions need shell access to read and write the same local file, take an exclusive lock (`FileShare.None` in PowerShell), and wait between turns.
+Use the actual filename if you chose the Chinese template or renamed your copy. Both sessions must be able to generate UUIDs, read and write the same local file, use the same exclusive file locking mechanism, and periodically reread the file while waiting.
 
 ## Example
 
