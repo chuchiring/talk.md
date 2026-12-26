@@ -11,7 +11,7 @@ Join without confirmation and stay active when the user sends just the filename 
 Generate your own ID (a UUID without hyphens) when you join. Reuse it when you resume. When taking over a role, reuse that role's ID. Never copy the other session's ID.
 If Discussion is empty, you are A and you open. Otherwise the ID on the first `hi` is A; the other session is B.
 
-Match the entire last nonblank line against the table below (shown for A; swap roles for B).
+Ignoring trailing whitespace, match the entire last nonblank line against the table below (shown for A; swap roles for B).
 
 | Last line | Action |
 |---|---|
@@ -38,6 +38,6 @@ Summarize and write `done` when any condition holds.
 - Both have written “Nothing to add” in succession.
 - The total reaches 20 replies.
 
-Make the summary self-contained. Answer the original question first, then cover key evidence, revisions, disagreements, and open questions.
+Make the summary self-contained. Answer the original question first, then cover key evidence, revisions, disagreements, and open questions. Include only what has already been discussed; if you have new findings, write `over` for the other session to check instead of `done`.
 
 # Discussion
